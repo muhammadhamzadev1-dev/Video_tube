@@ -1,13 +1,17 @@
 import app from "./app.js";
 import dotev from "dotenv";
-const PORT = process.env.PORT || 3000;
 import ConnectDB from "./db/index.js";
 
 dotev.config();
-ConnectDB();
-
-app.listen(process.env.PORT, () => {
-  console.log(
-    `Example Server is Running on http://localhost:${process.env.PORT}`
-  );
-});
+// Mongodb call and configration
+ConnectDB()
+  .then(() => {
+    app.listen(process.env.PORT || 8000, () => {
+      console.log(
+        `Example app is running on PORT : localhost:${process.env.port}`
+      );
+    });
+  })
+  .catch((error) => {
+    console.log("MONGODB DB CONNECTED FAILED !!! ", error);
+  });
